@@ -147,9 +147,9 @@ def todoList():
     tasks = {}
 
     def readFile():
-        with open("/Users/OL/agentProjects/aiAgentLearning/week07_personal_commandline_assistant_v1/todoListStorage.txt", "a") as file:
+        with open("todoListStorage.txt", "a") as file:
             pass
-        with open("/Users/OL/agentProjects/aiAgentLearning/week07_personal_commandline_assistant_v1/todoListStorage.txt" , "r") as file:
+        with open("todoListStorage.txt", "r") as file:
             lines = file.readlines()
         return lines
 
@@ -163,7 +163,7 @@ def todoList():
 
             if mode == '1':
                 tasks[input("Task: ")] = False
-                with open("/Users/OL/agentProjects/aiAgentLearning/week07_personal_commandline_assistant_v1/todoListStorage.txt", "w") as file:
+                with open("todoListStorage.txt", "w") as file:
                     for key in tasks:
                         file.write(key + f", {tasks[key]}")
         
@@ -176,7 +176,7 @@ def todoList():
                 try:
                     for line in lines:
                         if line.rstrip() == delete.rstrip():
-                            with open("/Users/OL/agentProjects/aiAgentLearning/week07_personal_commandline_assistant_v1/todoListStorage.txt", "w") as file:
+                            with open("todoListStorage.txt", "w") as file:
                                 for line in lines:
                                     if line.rstrip() != delete:
                                         file.write(line)
