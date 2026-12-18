@@ -8,13 +8,16 @@ def addTask(task):
         pass
 
     with open("/Users/OL/agentProjects/aiAgentLearning/week15_personal_agent_v1/tasks.txt", 'a') as file:
-        file.write(task + ',false')
+        file.write(task + ',false\n')
 
 def listTasks():
+    c = ''
     with open("/Users/OL/agentProjects/aiAgentLearning/week15_personal_agent_v1/tasks.txt", 'r') as file:
         i = 0
         for task in file:
-            print(f'{i+1}. {task.split(',')[0]}')
+            c = f'{i+1}. {task.split(',')[0]}'
+            print(c)
+            ttl += c
             i += 1
 
 def removeTask():
@@ -39,9 +42,9 @@ def removeTask():
     else:
         print("Invalid task number.")
 
-def markTaskDone(currentTask):
+def markTaskDone():
     with open("/Users/OL/agentProjects/aiAgentLearning/week15_personal_agent_v1/tasks.txt", 'a') as file:
-        listTasks()
+        tasks = listTasks()
         try:
             doneTask = input("Input task number to mark done: ")
         except ValueError:
@@ -49,11 +52,11 @@ def markTaskDone(currentTask):
 
 
         with open("/Users/OL/agentProjects/aiAgentLearning/week15_personal_agent_v1/tasks.txt", 'r') as rFile:
-            for task in rFile:
-                if task == doneTask:
-                    file.write(task + ',true')
-                else:
-                    file.write(task + ',false')
+            ct = 1
+            for i in rFile:
+                keep = rFile.pop()
+                ct += 1
+            
         
                 
 
@@ -63,16 +66,17 @@ stream = ollama.chat(
     model = 'gemma4:e2b',
     messages = [{
         'role': 'system',
-        'content': f"Return 'add: ask', 'list tasks', 'remove: task', 'mark |task| done' or 'none' based on {usrInp}. Do NOT include any other text"
+        'content': f"Return 'add: ask', 'list tasks', 'remove: task', 'mark task done' or 'none' based on {usrInp} however, try to answer in the options other than 'none' unless absolutely necessary. Do NOT include any other text"
     }],
     stream = True
 )
 message = ''
 for chunk in stream:
-    message += chunk['message']['content']
+    message += str(chunk['message']['content'])
+print(message)
 
 if 'add: ' in message:
-    addTask(message.split(':').strip()[1])
+    addTask(message.split(':')[1].strip())
 
 if 'list tasks' in message:
     listTasks()
@@ -80,6 +84,6 @@ if 'list tasks' in message:
 if 'remove: ' in message:
     removeTask()
 
-if 'mark: ' in message:
-    markTaskDone(message.split('|')[1])
+if 'mark ' in message:
+    markTaskDone()
 
